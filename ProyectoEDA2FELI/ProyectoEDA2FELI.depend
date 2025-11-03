@@ -1,0 +1,18 @@
+# depslib dependency file v1.0
+1762205381 source:c:\users\rael chang\desktop\ulima\ciclo 6\eda2\proyecto eda2\proyectoeda2sinfeli-\proyectoeda2feli\avl.cpp
+	"ArbolAVL.h"
+	<iostream>
+	<algorithm>
+
+1762205442 c:\users\rael chang\desktop\ulima\ciclo 6\eda2\proyecto eda2\proyectoeda2sinfeli-\proyectoeda2feli\arbolavl.h
+	<iostream>
+	<algorithm>
+
+1762205431 source:c:\users\rael chang\desktop\ulima\ciclo 6\eda2\proyecto eda2\proyectoeda2sinfeli-\proyectoeda2feli\hash.cpp
+	"TablaHash.h"
+	<iostream>
+	<cmath>
+
+1762205422 c:\users\rael chang\desktop\ulima\ciclo 6\eda2\proyecto eda2\proyectoeda2sinfeli-\proyectoeda2feli\tablahash.h
+	<iostream>
+
