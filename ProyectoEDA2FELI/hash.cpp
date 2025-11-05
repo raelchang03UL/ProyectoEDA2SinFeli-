@@ -1,78 +1,114 @@
 #include "TablaHash.h"
 #include <iostream>
-#include <cmath> // Para las funciones matem·ticas
+#include <cmath> // Para las funciones matem√°ticas
 
 using namespace std;
 
+// Constructor
 TablaHash::TablaHash(int t) {
-    colisiones = 0;
     tam = t;
-    tabla = new int[tam]; // Pides memoria
+    colisiones = 0;
     elementos = 0;
-    for (int i = 0; i < tam; i++)
-        tabla[i] = -1; // -1 significa vacÌo
+
+    // Creamos la tabla (arreglo de punteros)
+    tabla = new Nodo*[tam];
+    for (int i = 0; i < tam; i++) {
+        tabla[i] = nullptr; // Inicialmente vac√≠a cada posici√≥n
+    }
 }
 
-// °Importante! Si usas 'new', debes usar 'delete'
+// Destructor
 TablaHash::~TablaHash() {
-    delete[] tabla; // Liberas la memoria
-}
-
-int TablaHash::funcionHash(int clave) {
-    return clave % tam;
-}
-
-int TablaHash::funcionHashNegativa(int clave) {
-    int r = clave % tam;
-    if (r < 0)
-        r = r + tam;
-    return r;
-}
-
-int TablaHash::funcionHash2(int clave) {
-    double A = 0.6180339887;
-    double fraccion = (clave * A) - int(clave * A);
-    int hash = int(tam * fraccion);
-    return hash;
-}
-
-float TablaHash::factorCarga() {
-    float carga = (float)elementos / tam;
-    return carga;
-}
-
-void TablaHash::insertar(int clave) {
-    // Usas sondeo lineal
-    int pos = funcionHash2(clave);
-    int intentos = 0;
-    while (tabla[pos] != -1 && intentos < tam) { // -1 es vacÌo
-        pos = (pos + 1) % tam;
-        intentos++;
-        if (intentos > 1) { // Solo cuenta si no es el primer intento
-           colisiones++;
+    for (int i = 0; i < tam; i++) {
+        Nodo* actual = tabla[i];
+        while (actual != nullptr) {
+            Nodo* temp = actual;
+            actual = actual->siguiente;
+            delete temp;
         }
     }
+    delete[] tabla;
+}
 
-    if (intentos < tam) {
-        tabla[pos] = clave;
-        elementos++;
+// Funci√≥n hash
+int TablaHash::funcionHash(int id) {
+    return id % tam;
+}
+
+// Insertar paciente
+void TablaHash::insertar(int id, string nombre, int urgencia) {
+    int pos = funcionHash(id);
+    Nodo* nuevo = new Nodo(id, nombre, urgencia);
+
+    if (tabla[pos] == nullptr) {
+        tabla[pos] = nuevo;
     } else {
-        cout << "La tabla esta llena" << endl;
+        // Colisi√≥n ‚Üí insertamos al inicio de la lista (encadenamiento)
+        colisiones++;
+        nuevo->siguiente = tabla[pos];
+        tabla[pos] = nuevo;
     }
+
+    elementos++;
 }
 
-int TablaHash::numeroColisiones() {
-    return colisiones;
+// Buscar paciente
+bool TablaHash::buscar(int id) {
+    int pos = funcionHash(id);
+    Nodo* actual = tabla[pos];
+    while (actual != nullptr) {
+        if (actual->id == id) {
+            cout << "Paciente encontrado: " << actual->nombre
+                 << " (Urgencia " << actual->urgencia << ")\n";
+            return true;
+        }
+        actual = actual->siguiente;
+    }
+    cout << "Paciente no encontrado.\n";
+    return false;
 }
 
+// Eliminar paciente
+void TablaHash::eliminar(int id) {
+    int pos = funcionHash(id);
+    Nodo* actual = tabla[pos];
+    Nodo* anterior = nullptr;
+
+    while (actual != nullptr && actual->id != id) {
+        anterior = actual;
+        actual = actual->siguiente;
+    }
+
+    if (actual == nullptr) {
+        cout << "Paciente no encontrado.\n";
+        return;
+    }
+
+    if (anterior == nullptr) {
+        tabla[pos] = actual->siguiente;
+    } else {
+        anterior->siguiente = actual->siguiente;
+    }
+
+    delete actual;
+    elementos--;
+    cout << "Paciente eliminado correctamente.\n";
+}
+
+// Mostrar tabla hash
 void TablaHash::imprimir() {
     for (int i = 0; i < tam; i++) {
         cout << i << ": ";
-        if (tabla[i] == -1)
-            cout << " Vacio" << endl;
-        else
-            cout << tabla[i] << endl;
+        Nodo* actual = tabla[i];
+        if (actual == nullptr) {
+            cout << "Vac√≠o\n";
+        } else {
+            while (actual != nullptr) {
+                cout << "[" << actual->id << ", " << actual->nombre
+                     << ", urg=" << actual->urgencia << "] ‚Üí ";
+                actual = actual->siguiente;
+            }
+            cout << "NULL\n";
+        }
     }
 }
-
-// °°NO HAY MAIN AQUÕ!!

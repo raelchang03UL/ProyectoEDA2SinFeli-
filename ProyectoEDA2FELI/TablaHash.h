@@ -5,30 +5,40 @@
 
 using namespace std;
 
-// Lo llamo "TablaHash" para que coincida con tu código
+// Estructura para el paciente
+struct Paciente {
+    int id;
+    string nombre;
+    int nivelUrgencia;
+};
+
+// Nodo para lista enlazada
+struct Nodo {
+    Paciente dato;
+    Nodo* siguiente;
+};
+
+// Clase principal de la tabla hash
 class TablaHash {
 private:
-    int* tabla;
-    int tam;
-    int colisiones;
-    int elementos;
+    Nodo** tabla;     // arreglo de punteros a Nodo (lista enlazada por posición)
+    int tam;          // tamaño de la tabla
+    int elementos;    // cantidad de elementos totales
+    int colisiones;   // contador de colisiones
 
-    // Funciones privadas
-    int funcionHash(int clave);
-    int funcionHashNegativa(int clave);
-    int funcionHash2(int clave); // Esta es la que usas (multiplicación)
+    int funcionHash(int id);  // hash = id % tam
 
 public:
-    TablaHash(int t); // Constructor
-    ~TablaHash(); // Destructor (¡importante!)
+    TablaHash(int t);   // constructor
+    ~TablaHash();       // destructor (liberar memoria)
 
-    float factorCarga();
-    void insertar(int clave);
+    void insertarPaciente(int id, string nombre, int nivelUrgencia);
+    bool buscarPaciente(int id);
+    bool eliminarPaciente(int id);
+    void imprimirTabla();
+
     int numeroColisiones();
-    void imprimir();
-
-    // Necesitarás una función de búsqueda para tu proyecto
-    // bool buscar(int clave);
 };
+
 
 #endif // TABLAHASH_H
