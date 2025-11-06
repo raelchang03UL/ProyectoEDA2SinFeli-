@@ -1,0 +1,47 @@
+# depslib dependency file v1.0
+1762375984 source:c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\avl.cpp
+	"ArbolAVL.h"
+	<iostream>
+	<algorithm>
+
+1762375984 c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\arbolavl.h
+	<iostream>
+	<algorithm>
+
+1762375984 source:c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\hash.cpp
+	"TablaHash.h"
+	<iostream>
+	<cmath>
+
+1762375984 c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\tablahash.h
+	<iostream>
+
+1762375984 source:c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\hashpacientes.cpp
+	"HashPacientes.h"
+	<iostream>
+
+1762375984 c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\hashpacientes.h
+	"Paciente.h"
+	<string>
+
+1762375984 c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\paciente.h
+	<iostream>
+	<string>
+
+1762375984 source:c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\heapurgencias.cpp
+	"HeapUrgencias.h"
+	"Paciente.h"
+
+1762375984 c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\heapurgencias.h
+	"Paciente.h"
+	"HashPacientes.h"
+	<iostream>
+	<algorithm>
+
+1762375984 source:c:\users\nicol\downloads\proyectoeda2sinfeli-\proyectoeda2sinfeli-\proyectoeda2feli\main.cpp
+	<iostream>
+	<fstream>
+	<sstream>
+	"HashPacientes.h"
+	"HeapUrgencias.h"
+
